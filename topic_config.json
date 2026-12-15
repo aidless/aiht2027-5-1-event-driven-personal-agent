@@ -1,0 +1,17 @@
+{
+  "code": "5.1",
+  "title": "低并发模型下的事件驱动 Personal Agent 框架与高频信号处理",
+  "direction": "方向五 · Personal Agent",
+  "required_packages": [
+    "transformers"
+  ],
+  "required_commands": [
+    "git"
+  ],
+  "required_paths": [
+    "data/events"
+  ],
+  "hardware_notes": [
+    "本地模型运行环境待选；事件源先用回放数据代替实时接入"
+  ]
+}
