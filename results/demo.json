@@ -1,0 +1,242 @@
+{
+  "seed": 20261216,
+  "truth_rule": {
+    "description": "按 topic、簇窗自簇首起 TRUTH_WINDOW_MS 分簇；簇内任一 priority_true=high 或不同 source 数≥TRUTH_K 即为应提醒真值组；真值由生成器同期算出，策略不参与。",
+    "k_distinct_sources": 3,
+    "window_ms": 30000
+  },
+  "truth_scale": {
+    "events": 1444,
+    "truth_groups": 96,
+    "truth_events": 529,
+    "segment_counts": {
+      "background": 438,
+      "corroborated": 150,
+      "high_singleton": 45,
+      "insufficient": 70,
+      "duplicate": 275,
+      "burst": 306,
+      "noise": 160
+    }
+  },
+  "criteria_predeclared": "预先写死判据（dossier §2.4）：S1/S2 相对 S0 须同时满足 「recall 降幅 ≤5 个百分点」且「调用次数降幅 ≥50%」才算合并策略成立；不成立如实报，不换口径。",
+  "simulated_model_note": "未调用任何真实模型 API：「模型调用」仅计数，提醒与否由规则仿真判定（组内出现高优先源 calendar/sensor 或不同源≥3 则提醒）；策略只读 source/topic/payload/t_ms，不读 priority_true。",
+  "timing_note": "per_event_ms / processing_total_s 为进程内规则处理墙钟实测，非模型推理延迟；真实推理延迟与 Token 开销未测。",
+  "dedup_window_ms": 120000,
+  "batch_size_s2": 8,
+  "configs": [
+    {
+      "policy": "S0",
+      "params": {
+        "debounce_ms": 0,
+        "dedup_window_ms": 0
+      },
+      "precision": 0.38823529411764707,
+      "recall": 0.3229166666666667,
+      "f1": 0.352576253661899,
+      "miss_rate": 0.6770833333333333,
+      "false_alarm_rate": 0.11366120218579236,
+      "tp_pred_groups": 66,
+      "fp_groups": 104,
+      "detected_truth_groups": 31,
+      "truth_groups": 96,
+      "pred_alert_groups": 170,
+      "total_groups": 1444,
+      "model_calls": 1444,
+      "processing_total_s": 0.003305932001239853,
+      "per_event_ms": 0.0022894265936564077,
+      "high_wait_steps": {
+        "count": 170,
+        "mean": 0.0,
+        "max": 0,
+        "min": 0
+      },
+      "call_reduction_vs_s0": 0.0,
+      "recall_drop_pp_vs_s0": 0.0,
+      "criteria_pass_vs_s0": null
+    },
+    {
+      "policy": "S1",
+      "params": {
+        "debounce_ms": 5000,
+        "dedup_window_ms": 120000
+      },
+      "precision": 0.5342465753424658,
+      "recall": 0.7708333333333334,
+      "f1": 0.6310955609009403,
+      "miss_rate": 0.22916666666666663,
+      "false_alarm_rate": 0.12208258527827648,
+      "tp_pred_groups": 78,
+      "fp_groups": 68,
+      "detected_truth_groups": 74,
+      "truth_groups": 96,
+      "pred_alert_groups": 146,
+      "total_groups": 668,
+      "model_calls": 668,
+      "processing_total_s": 0.006454622998717241,
+      "per_event_ms": 0.004469960525427452,
+      "high_wait_steps": {
+        "count": 126,
+        "mean": 229.0079365079365,
+        "max": 917,
+        "min": 2
+      },
+      "call_reduction_vs_s0": 0.5373961218836565,
+      "recall_drop_pp_vs_s0": -44.79166666666667,
+      "criteria_pass_vs_s0": true
+    },
+    {
+      "policy": "S2",
+      "params": {
+        "debounce_ms": 5000,
+        "dedup_window_ms": 120000,
+        "batch_size": 8
+      },
+      "precision": 0.6243093922651933,
+      "recall": 0.7708333333333334,
+      "f1": 0.6898770728487749,
+      "miss_rate": 0.22916666666666663,
+      "false_alarm_rate": 0.12164579606440072,
+      "tp_pred_groups": 113,
+      "fp_groups": 68,
+      "detected_truth_groups": 74,
+      "truth_groups": 96,
+      "pred_alert_groups": 181,
+      "total_groups": 708,
+      "model_calls": 708,
+      "processing_total_s": 0.005101813996589044,
+      "per_event_ms": 0.003533112186003493,
+      "high_wait_steps": {
+        "count": 126,
+        "mean": 0.0,
+        "max": 0,
+        "min": 0
+      },
+      "call_reduction_vs_s0": 0.5096952908587258,
+      "recall_drop_pp_vs_s0": -44.79166666666667,
+      "criteria_pass_vs_s0": true
+    },
+    {
+      "policy": "S1",
+      "params": {
+        "debounce_ms": 20000,
+        "dedup_window_ms": 120000
+      },
+      "precision": 0.5244755244755245,
+      "recall": 0.78125,
+      "f1": 0.6276150627615062,
+      "miss_rate": 0.21875,
+      "false_alarm_rate": 0.13465346534653466,
+      "tp_pred_groups": 75,
+      "fp_groups": 68,
+      "detected_truth_groups": 75,
+      "truth_groups": 96,
+      "pred_alert_groups": 143,
+      "total_groups": 607,
+      "model_calls": 607,
+      "processing_total_s": 0.004272068999853218,
+      "per_event_ms": 0.0029584965372944725,
+      "high_wait_steps": {
+        "count": 126,
+        "mean": 230.38095238095238,
+        "max": 917,
+        "min": 5
+      },
+      "call_reduction_vs_s0": 0.5796398891966759,
+      "recall_drop_pp_vs_s0": -45.83333333333333,
+      "criteria_pass_vs_s0": true
+    },
+    {
+      "policy": "S2",
+      "params": {
+        "debounce_ms": 20000,
+        "dedup_window_ms": 120000,
+        "batch_size": 8
+      },
+      "precision": 0.6222222222222222,
+      "recall": 0.78125,
+      "f1": 0.6927263730826323,
+      "miss_rate": 0.21875,
+      "false_alarm_rate": 0.13102119460500963,
+      "tp_pred_groups": 112,
+      "fp_groups": 68,
+      "detected_truth_groups": 75,
+      "truth_groups": 96,
+      "pred_alert_groups": 180,
+      "total_groups": 661,
+      "model_calls": 661,
+      "processing_total_s": 0.005044157998781884,
+      "per_event_ms": 0.003493184209682745,
+      "high_wait_steps": {
+        "count": 126,
+        "mean": 0.0,
+        "max": 0,
+        "min": 0
+      },
+      "call_reduction_vs_s0": 0.5422437673130194,
+      "recall_drop_pp_vs_s0": -45.83333333333333,
+      "criteria_pass_vs_s0": true
+    },
+    {
+      "policy": "S1",
+      "params": {
+        "debounce_ms": 60000,
+        "dedup_window_ms": 120000
+      },
+      "precision": 0.5034965034965035,
+      "recall": 0.8020833333333334,
+      "f1": 0.6186464319589355,
+      "miss_rate": 0.19791666666666663,
+      "false_alarm_rate": 0.1574279379157428,
+      "tp_pred_groups": 72,
+      "fp_groups": 71,
+      "detected_truth_groups": 77,
+      "truth_groups": 96,
+      "pred_alert_groups": 143,
+      "total_groups": 542,
+      "model_calls": 542,
+      "processing_total_s": 0.00379548899945803,
+      "per_event_ms": 0.0026284549857742588,
+      "high_wait_steps": {
+        "count": 126,
+        "mean": 250.03968253968253,
+        "max": 926,
+        "min": 8
+      },
+      "call_reduction_vs_s0": 0.6246537396121883,
+      "recall_drop_pp_vs_s0": -47.91666666666667,
+      "criteria_pass_vs_s0": true
+    },
+    {
+      "policy": "S2",
+      "params": {
+        "debounce_ms": 60000,
+        "dedup_window_ms": 120000,
+        "batch_size": 8
+      },
+      "precision": 0.6098901098901099,
+      "recall": 0.8020833333333334,
+      "f1": 0.6929063640048642,
+      "miss_rate": 0.19791666666666663,
+      "false_alarm_rate": 0.14978902953586498,
+      "tp_pred_groups": 111,
+      "fp_groups": 71,
+      "detected_truth_groups": 77,
+      "truth_groups": 96,
+      "pred_alert_groups": 182,
+      "total_groups": 608,
+      "model_calls": 608,
+      "processing_total_s": 0.004285533999791369,
+      "per_event_ms": 0.0029678213294954078,
+      "high_wait_steps": {
+        "count": 126,
+        "mean": 0.0,
+        "max": 0,
+        "min": 0
+      },
+      "call_reduction_vs_s0": 0.5789473684210527,
+      "recall_drop_pp_vs_s0": -47.91666666666667,
+      "criteria_pass_vs_s0": true
+    }
+  ]
+}

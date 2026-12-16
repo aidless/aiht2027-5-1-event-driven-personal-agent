@@ -11,6 +11,7 @@
 - [x] 本仓已按课题建立，官网课题信息已核对（见文末来源）。
 - [x] 本地标准库环境探针和单元测试可跑，只报告缺件，不冒充完成。
 - [ ] 核心原型、真实数据、真实硬件验证均未开始，具体阻塞见下方和 `RESEARCH.md`。
+- [x] 事件回放评测原型已跑通（2026-12-16）：合成流生成器 + 应提醒真值规则 + S0/S1/S2 三档策略，实测表与限制见 `RESEARCH.md` 末节「本轮实测」，原始数字见 `results/demo.json`。仅规则仿真，未测真实模型推理延迟/Token。
 
 ## 快速开始
 
@@ -25,6 +26,10 @@ python3 src/env_probe.py
 
 # 把探针报告存盘
 python3 src/env_probe.py --output results/env_probe.json
+
+# 事件回放评测 demo（合成流 + S0/S1/S2 三档 + 窗口扫，结果写 results/demo.json）
+# 纯规则仿真：不调用真实模型 API，「调用模型」仅计数；耗时为规则处理墙钟，非推理延迟
+python3 scripts/run_demo.py
 ```
 
 ## 课题要点（官网摘要）
